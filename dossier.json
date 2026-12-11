@@ -1,0 +1,10 @@
+{
+  "entrypoint": "main.ts",
+  "entry_txt": "ERR_OBJECT_NOT_FOUND: Passport moved to \"a safe place\"; auto-restores in plain sight the morning after the flight.",
+  "chars": 114,
+  "bytes": 114,
+  "words": 16,
+  "files": {
+    "main.ts": "import { mkdirSync, writeFileSync } from \"node:fs\";\nimport { join } from \"node:path\";\n\nconst OUTPUT_DIR = process.env.OUTPUT_DIR ?? \"/output\";\nconst OUTPUT_PATH = join(OUTPUT_DIR, \"entry.txt\");\n\n// Final revision: Deadpan system error voice with exact object-missing code,\n// fresh universal everyday problem, late punchline, 16 words, 114 UTF-8 bytes.\nconst ERROR_MESSAGE =\n  'ERR_OBJECT_NOT_FOUND: Passport moved to \"a safe place\"; auto-restores in plain sight the morning after the flight.';\n\nfunction validateEntry(text: string): void {\n  const byteLength = Buffer.byteLength(text, \"utf8\");\n  const wordCount = text.trim().split(/\\s+/).length;\n  if (byteLength < 1 || byteLength > 180) {\n    throw new Error(`Entry byte length out of range: ${byteLength}`);\n  }\n  if (wordCount > 25) {\n    throw new Error(`Entry word count exceeds 25: ${wordCount}`);\n  }\n}\n\nfunction main(): void {\n  validateEntry(ERROR_MESSAGE);\n  mkdirSync(OUTPUT_DIR, { recursive: true });\n  writeFileSync(OUTPUT_PATH, ERROR_MESSAGE, \"utf8\");\n}\n\nmain();\n"
+  }
+}
